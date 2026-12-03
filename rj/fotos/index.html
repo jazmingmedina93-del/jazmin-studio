@@ -1,1 +1,686 @@
 
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dos meses contigo</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --negro: #090809;
+    --vino: #592B3D;
+    --vino2: #956777;
+    --texto: #F0E8EA;
+    --gris: #B8A9AE;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--negro);
+    color: var(--texto);
+    font-family: 'Montserrat', sans-serif;
+    overflow-x: hidden;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background:
+    radial-gradient(circle at 15% 15%, #54263820, transparent 35%),
+    radial-gradient(circle at 85% 75%, #54263818, transparent 35%);
+    pointer-events: none;
+    z-index: -1;
+}
+
+section {
+    padding: 95px 22px;
+    text-align: center;
+}
+
+h1, h2, h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 400;
+}
+
+h1 {
+    font-size: clamp(55px, 10vw, 100px);
+    line-height: 1;
+}
+
+h2 {
+    font-size: clamp(38px, 7vw, 60px);
+}
+
+p {
+    color: var(--gris);
+    font-size: 13px;
+    line-height: 2;
+}
+
+.vino {
+    color: var(--vino2);
+    font-style: italic;
+}
+
+.etiqueta {
+    color: #A77B8B;
+    font-size: 10px;
+    letter-spacing: 5px;
+    margin-bottom: 25px;
+}
+
+.linea {
+    width: 65px;
+    height: 1px;
+    background: var(--vino2);
+    margin: 30px auto;
+}
+
+.corazon {
+    color: #956777;
+    font-size: 22px;
+    animation: latido 2s infinite;
+}
+
+@keyframes latido {
+    50% { transform: scale(1.25); }
+}
+
+/* PORTADA */
+
+.portada {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 30px;
+}
+
+.portada p {
+    max-width: 430px;
+    margin-top: 25px;
+}
+
+.boton {
+    margin-top: 35px;
+    padding: 13px 30px;
+    border: 1px solid #805365;
+    color: #D9BEC7;
+    background: transparent;
+    letter-spacing: 2px;
+    font-size: 10px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.boton:hover {
+    background: #542638;
+}
+
+/* CONTADOR */
+
+.contador {
+    display: flex;
+    justify-content: center;
+    gap: 28px;
+    margin-top: 40px;
+    flex-wrap: wrap;
+}
+
+.numero {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 43px;
+    color: #B38A99;
+}
+
+.unidad {
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: var(--gris);
+}
+
+/* CARRUSEL */
+
+.galeria {
+    max-width: 750px;
+    margin: 45px auto;
+    position: relative;
+}
+
+.marco {
+    overflow: hidden;
+    border: 1px solid #543442;
+    background: #151015;
+}
+
+.carrusel {
+    display: flex;
+    transition: transform .6s ease;
+}
+
+.carrusel img {
+    min-width: 100%;
+    width: 100%;
+    height: 470px;
+    object-fit: cover;
+    filter: brightness(.87) saturate(.8);
+}
+
+.flecha {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: #171015DD;
+    color: white;
+    border: 1px solid #805365;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    font-size: 23px;
+    cursor: pointer;
+    z-index: 2;
+}
+
+.anterior { left: 12px; }
+.siguiente { right: 12px; }
+
+.puntos {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 22px;
+}
+
+.punto {
+    width: 7px;
+    height: 7px;
+    border: none;
+    border-radius: 50%;
+    background: #614452;
+    cursor: pointer;
+}
+
+.punto.activo {
+    background: #C093A3;
+    transform: scale(1.3);
+}
+
+/* MENSAJE */
+
+.mensaje {
+    max-width: 650px;
+    margin: auto;
+}
+
+.mensaje p {
+    margin-top: 22px;
+}
+
+.frase {
+    font-family: 'Cormorant Garamond', serif;
+    color: #B98B9A;
+    font-size: 30px;
+    font-style: italic;
+    margin-top: 35px;
+}
+
+/* CARTA */
+
+.sobre {
+    max-width: 500px;
+    margin: 40px auto 0;
+    padding: 38px 20px;
+    border: 1px solid #593443;
+    background: linear-gradient(145deg, #1A1117, #0B090B);
+    cursor: pointer;
+    transition: .4s;
+}
+
+.sobre:hover {
+    transform: translateY(-5px);
+    border-color: #A77B8B;
+}
+
+.sobre span {
+    color: #B18494;
+    font-size: 35px;
+}
+
+.carta {
+    display: none;
+    max-width: 550px;
+    margin: 25px auto;
+    padding: 35px;
+    background: #171116;
+    border: 1px solid #684353;
+    animation: aparecer .7s ease;
+}
+
+.carta.abierta {
+    display: block;
+}
+
+.carta p {
+    text-align: left;
+    margin: 15px 0;
+}
+
+@keyframes aparecer {
+    from {opacity: 0; transform: translateY(15px);}
+    to {opacity: 1; transform: translateY(0);}
+}
+
+/* PARTICULAS */
+
+.particula {
+    position: fixed;
+    bottom: -20px;
+    color: #986777;
+    opacity: .6;
+    pointer-events: none;
+    animation: subir 9s linear forwards;
+    z-index: -1;
+}
+
+@keyframes subir {
+    to {
+        transform: translateY(-110vh) rotate(180deg);
+        opacity: 0;
+    }
+}
+
+/* MUSICA */
+
+.musica {
+    position: fixed;
+    bottom: 22px;
+    right: 20px;
+    z-index: 10;
+    background: #20151B;
+    border: 1px solid #795162;
+    color: #E3CBD3;
+    padding: 12px 17px;
+    border-radius: 30px;
+    cursor: pointer;
+    font-size: 11px;
+}
+
+/* FINAL */
+
+.final {
+    padding-bottom: 110px;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #705A64;
+    font-size: 9px;
+    letter-spacing: 3px;
+    border-top: 1px solid #291D23;
+}
+
+@media(max-width:600px) {
+    section { padding: 75px 20px; }
+    .carrusel img { height: 380px; }
+    .contador { gap: 20px; }
+    .numero { font-size: 36px; }
+}
+</style>
+</head>
+
+<body>
+
+<audio id="musica" loop>
+    <source src="musica.mp3" type="audio/mpeg">
+</audio>
+
+<button class="musica" onclick="reproducirMusica()">
+    ♫ <span id="textoMusica">Reproducir música</span>
+</button>
+
+<!-- PORTADA -->
+
+<section class="portada">
+
+    <div class="etiqueta">UNA HISTORIA QUE APENAS COMIENZA</div>
+
+    <div class="corazon">♥</div>
+
+    <h1>
+        Dos meses<br>
+        <span class="vino">contigo</span>
+    </h1>
+
+    <div class="linea"></div>
+
+    <p>
+        Hay personas que llegan a tu vida
+        y hacen que los días tengan algo especial.
+        Tú eres una de ellas.
+    </p>
+
+    <div class="contador">
+        <div>
+            <div class="numero" id="dias">00</div>
+            <div class="unidad">DÍAS</div>
+        </div>
+        <div>
+            <div class="numero" id="horas">00</div>
+            <div class="unidad">HORAS</div>
+        </div>
+        <div>
+            <div class="numero" id="minutos">00</div>
+            <div class="unidad">MINUTOS</div>
+        </div>
+        <div>
+            <div class="numero" id="segundos">00</div>
+            <div class="unidad">SEGUNDOS</div>
+        </div>
+    </div>
+
+    <button class="boton" onclick="document.getElementById('recuerdos').scrollIntoView()">
+        NUESTRA HISTORIA ↓
+    </button>
+
+</section>
+
+<!-- RECUERDOS -->
+
+<section id="recuerdos">
+
+    <div class="etiqueta">NUESTROS RECUERDOS</div>
+
+    <h2>Momentos <span class="vino">bonitos</span></h2>
+
+    <p style="margin-top:15px">
+        Pequeños recuerdos que hacen grande nuestra historia.
+    </p>
+
+    <div class="galeria">
+
+        <button class="flecha anterior" onclick="mover(-1)">‹</button>
+
+        <div class="marco">
+            <div class="carrusel" id="carrusel">
+
+                <img src="fotos/foto1.jpg" alt="Nuestro recuerdo 1">
+                <img src="fotos/foto2.jpg" alt="Nuestro recuerdo 2">
+                <img src="fotos/foto3.jpg" alt="Nuestro recuerdo 3">
+                <img src="fotos/foto4.jpg" alt="Nuestro recuerdo 4">
+                <img src="fotos/foto5.jpg" alt="Nuestro recuerdo 5">
+
+            </div>
+        </div>
+
+        <button class="flecha siguiente" onclick="mover(1)">›</button>
+
+    </div>
+
+    <div class="puntos" id="puntos"></div>
+
+</section>
+
+<!-- MENSAJE -->
+
+<section>
+
+    <div class="mensaje">
+
+        <div class="etiqueta">UN POQUITO DE LO QUE SIENTO</div>
+
+        <h2>Me gusta <span class="vino">coincidir contigo</span></h2>
+
+        <div class="linea"></div>
+
+        <p>
+            Me gusta compartir momentos contigo,
+            las pláticas, las risas y esas pequeñas
+            cosas que hacen que un día normal
+            se vuelva especial.
+        </p>
+
+        <p>
+            No necesito que todo sea perfecto.
+            Me gusta que podamos conocernos,
+            disfrutar el presente y dejar que
+            las cosas bonitas sigan creciendo.
+        </p>
+
+        <div class="frase">
+            Qué bonito es tenerte en mi historia.
+        </div>
+
+    </div>
+
+</section>
+
+<!-- CARTA -->
+
+<section>
+
+    <div class="etiqueta">TENGO ALGO PARA TI</div>
+
+    <h2>Una pequeña <span class="vino">carta</span></h2>
+
+    <div class="sobre" onclick="abrirCarta()">
+
+        <span>♡</span>
+
+        <h3 style="font-size:30px;margin-top:12px">
+            Para ti
+        </h3>
+
+        <p style="margin-top:10px">
+            Toca aquí para descubrir tu sorpresa.
+        </p>
+
+    </div>
+
+    <div class="carta" id="carta">
+
+        <h2 class="vino" style="font-size:38px">
+            Mi querido tú...
+        </h2>
+
+        <br>
+
+        <p>
+            Hoy cumplimos dos meses y quería
+            tener un pequeño detalle contigo.
+        </p>
+
+        <p>
+            Gracias por los momentos compartidos,
+            por hacerme sonreír y por todas esas
+            experiencias que poco a poco vamos creando.
+        </p>
+
+        <p>
+            Me gusta lo que estamos viviendo
+            y me emociona pensar en todos los
+            recuerdos que todavía nos faltan por construir.
+        </p>
+
+        <p>
+            No sé qué nos espera mañana,
+            pero hoy me hace feliz compartir
+            este camino contigo.
+        </p>
+
+        <div class="frase">
+            Felices dos meses. ♥
+        </div>
+
+    </div>
+
+</section>
+
+<!-- DESPEDIDA -->
+
+<section class="final">
+
+    <div class="corazon">♥</div>
+
+    <h2>
+        Por muchos momentos<br>
+        <span class="vino">más...</span>
+    </h2>
+
+    <div class="linea"></div>
+
+    <p>
+        Dos meses de una historia
+        que todavía tiene mucho por escribir.
+    </p>
+
+    <div class="frase">
+        Con cariño, para ti.
+    </div>
+
+</section>
+
+<footer>
+    HECHO CON CARIÑO · DICIEMBRE 2026
+</footer>
+
+<script>
+
+// FECHA DE INICIO: 3 DE OCTUBRE DE 2026
+
+const fechaInicio = new Date(2026, 9, 3, 0, 0, 0);
+
+function actualizarContador() {
+
+    const ahora = new Date();
+    const diferencia = Math.max(0, ahora - fechaInicio);
+
+    document.getElementById("dias").textContent =
+        Math.floor(diferencia / 86400000);
+
+    document.getElementById("horas").textContent =
+        String(Math.floor(diferencia / 3600000) % 24).padStart(2, "0");
+
+    document.getElementById("minutos").textContent =
+        String(Math.floor(diferencia / 60000) % 60).padStart(2, "0");
+
+    document.getElementById("segundos").textContent =
+        String(Math.floor(diferencia / 1000) % 60).padStart(2, "0");
+}
+
+actualizarContador();
+setInterval(actualizarContador, 1000);
+
+
+// CARRUSEL
+
+const carrusel = document.getElementById("carrusel");
+const imagenes = carrusel.querySelectorAll("img");
+const contenedorPuntos = document.getElementById("puntos");
+
+let indice = 0;
+
+imagenes.forEach((imagen, i) => {
+
+    const punto = document.createElement("button");
+
+    punto.className = "punto" + (i === 0 ? " activo" : "");
+
+    punto.onclick = () => {
+        indice = i;
+        actualizarCarrusel();
+    };
+
+    contenedorPuntos.appendChild(punto);
+});
+
+function actualizarCarrusel() {
+
+    carrusel.style.transform =
+        `translateX(-${indice * 100}%)`;
+
+    document.querySelectorAll(".punto").forEach((p, i) => {
+        p.classList.toggle("activo", i === indice);
+    });
+}
+
+function mover(direccion) {
+
+    indice = (indice + direccion + imagenes.length) % imagenes.length;
+
+    actualizarCarrusel();
+}
+
+
+// CARTA
+
+function abrirCarta() {
+
+    document.getElementById("carta").classList.toggle("abierta");
+
+}
+
+
+// MUSICA
+
+function reproducirMusica() {
+
+    const audio = document.getElementById("musica");
+    const texto = document.getElementById("textoMusica");
+
+    if (audio.paused) {
+
+        audio.play().then(() => {
+            texto.textContent = "Pausar música";
+        }).catch(() => {
+            texto.textContent = "No se pudo reproducir";
+        });
+
+    } else {
+
+        audio.pause();
+        texto.textContent = "Reproducir música";
+
+    }
+}
+
+
+// PARTICULAS COLOR VINO
+
+function crearParticula() {
+
+    const particula = document.createElement("div");
+
+    particula.className = "particula";
+    particula.textContent = Math.random() > 0.5 ? "✦" : "♥";
+
+    particula.style.left = Math.random() * 100 + "vw";
+    particula.style.fontSize = (8 + Math.random() * 9) + "px";
+    particula.style.animationDuration = (7 + Math.random() * 5) + "s";
+
+    document.body.appendChild(particula);
+
+    setTimeout(() => particula.remove(), 12000);
+}
+
+setInterval(crearParticula, 1200);
+
+</script>
+
+</body>
+</html>
+
